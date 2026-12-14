@@ -273,7 +273,12 @@ export default function HomePage() {
         </p>
       </footer>
 
-      <QueueDrawer open={queueOpen} jobs={queue} onClose={() => setQueueOpen(false)} onRemove={removeJob} />
+      <QueueDrawer
+        open={queueOpen}
+        jobs={[...queue, ...history.filter((h) => !queue.some((q) => q.id === h.id)).slice(0, 5)]}
+        onClose={() => setQueueOpen(false)}
+        onRemove={removeJob}
+      />
 
       {preview && (
         <PreviewModal
